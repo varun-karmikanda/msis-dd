@@ -28,4 +28,6 @@ int main(){
     printf("Area: %lf\n", rect.area(rect.width, rect.height));
     printf("Perimeter: %lf\n", rect.perimeter(rect.width, rect.height));
     printf("Volume: %lf\n", rect.volume(rect.width, rect.height, rect.breadth));
+
+    return 0;
 }

@@ -1,6 +1,7 @@
 
 CC := gcc
 CFLAGS := -Wall -Wextra -std=c11 -g
+LDLIBS := -lm
 
 BUILD_DIR := build
 SOURCE_DIR := .
@@ -15,7 +16,7 @@ all: $(TARGETS)
 
 $(BUILD_DIR)/%: ./%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $< -o $@
+	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
 clean:
 	rm -rf $(BUILD_DIR)

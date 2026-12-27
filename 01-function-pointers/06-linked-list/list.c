@@ -25,7 +25,7 @@ List *list_create(){
     return list;
 }
 
-int list_insert_at_begining(List *list, int *data){
+int list_insert_at_beginning(List *list, int *data){
     if(list == NULL) return INVALID_ARGUMENT;
 
     Node *new_node = get_node(*data);
@@ -61,7 +61,7 @@ int list_insert_at_end(List *list, int *data){
     return SUCCESS;
 }
 
-int list_delete_begining(List *list, int *data){
+int list_delete_beginning(List *list, int *data){
     if(list == NULL) return INVALID_ARGUMENT;
 
     if(list->count == 0) return LIST_EMPTY;

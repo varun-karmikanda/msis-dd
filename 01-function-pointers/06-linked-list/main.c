@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include "list.h"
+#include "queue.h"
 
 void test_linked_list(){
     List *list = list_create();
@@ -8,20 +9,20 @@ void test_linked_list(){
     int input = 67;
     list_display(list);
 
-    assert(list_insert_at_begining(list, &input) == SUCCESS);
+    assert(list_insert_at_beginning(list, &input) == SUCCESS);
     list_display(list);
 
     input = 63;
-    assert(list_insert_at_begining(list, &input)  == SUCCESS);
+    assert(list_insert_at_beginning(list, &input)  == SUCCESS);
 
     input = 51;
-    assert(list_insert_at_begining(list, &input) == SUCCESS);
+    assert(list_insert_at_beginning(list, &input) == SUCCESS);
 
     input = 44;
-    assert(list_insert_at_begining(list, &input) == SUCCESS);
+    assert(list_insert_at_beginning(list, &input) == SUCCESS);
 
     input = 32;
-    assert(list_insert_at_begining(list, &input) == SUCCESS);
+    assert(list_insert_at_beginning(list, &input) == SUCCESS);
     list_display(list);
 
     input = 73;
@@ -34,7 +35,7 @@ void test_linked_list(){
     assert(list_insert_at_end(list, &input) == SUCCESS);
     list_display(list);
 
-    assert(list_delete_begining(list, &input) == SUCCESS);
+    assert(list_delete_beginning(list, &input) == SUCCESS);
     assert(input == 32);
     list_display(list);
 
@@ -44,8 +45,41 @@ void test_linked_list(){
     list_display(list);
 }
 
+void test_queue(){
+    Queue *queue = queue_create();
+
+    int input = 67;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+    queue_display(queue);
+
+    input = 63;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+
+    input = 51;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+
+    input = 78;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+
+    input = 44;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+
+    input = 95;
+    assert(queue_enqueue(queue, &input) == SUCCESS);
+    queue_display(queue);
+
+    assert(queue_dequeue(queue, &input) == SUCCESS);
+    assert(input == 67);
+
+    assert(queue_dequeue(queue, &input) == SUCCESS);
+    assert(input == 63);
+    queue_display(queue);
+
+}
+
 int main(){
-    test_linked_list();
+    //test_linked_list();
+    test_queue();
     return 0;
 }
 

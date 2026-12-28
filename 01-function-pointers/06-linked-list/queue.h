@@ -1,5 +1,7 @@
 #include "list.h"
 
+#define QUEUE_EMPTY 0
+
 typedef List Queue;
 
 Queue *queue_create();

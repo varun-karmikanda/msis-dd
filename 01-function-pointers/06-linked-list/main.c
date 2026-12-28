@@ -2,6 +2,7 @@
 #include <assert.h>
 #include "list.h"
 #include "queue.h"
+#include "stack.h"
 
 void test_linked_list(){
     List *list = list_create();
@@ -75,11 +76,65 @@ void test_queue(){
     assert(input == 63);
     queue_display(queue);
 
+    assert(queue_peek(queue, &input) == SUCCESS);
+    assert(input == 51);
+
+    queue = queue_destroy(queue);
+    //queue_destroy_and_null(&queue);
+    assert(queue == NULL);
+    queue_display(queue);
 }
 
+void test_stack(){
+    Stack *stack = stack_create();
+
+    int input = 67;
+    assert(stack_push(stack, &input) == SUCCESS);
+    stack_display(stack);
+
+    input = 63;
+    assert(stack_push(stack, &input) == SUCCESS);
+
+    input = 51;
+    assert(stack_push(stack, &input) == SUCCESS);
+
+    input = 78;
+    assert(stack_push(stack, &input) == SUCCESS);
+
+    input = 44;
+    assert(stack_push(stack, &input) == SUCCESS);
+
+    input = 95;
+    assert(stack_push(stack, &input) == SUCCESS);
+    stack_display(stack);
+
+    assert(stack_pop(stack, &input) == SUCCESS);
+    assert(input == 95);
+
+    assert(stack_pop(stack, &input) == SUCCESS);
+    assert(input == 44);
+    stack_display(stack);
+
+    assert(stack_peek(stack, &input) == SUCCESS);
+    assert(input == 78);
+
+    stack = stack_destroy(stack);
+    //stack_destroy_and_null(&stack);
+    assert(stack == NULL);
+    stack_display(stack);
+}
+
+
 int main(){
-    //test_linked_list();
+    printf("\n\n------- LINKED LIST -------\n");
+    test_linked_list();
+
+    printf("\n\n-------    QUEUE    -------\n");
     test_queue();
+
+    printf("\n\n-------    STACK    -------\n");
+    test_stack();
+
     return 0;
 }
 

@@ -15,7 +15,7 @@ int queue_dequeue(Queue *queue, int *data){
 
 int queue_peek(Queue *queue, int *data){
     if(queue == NULL || data == NULL) return INVALID_ARGUMENT;
-    if(queue->head == NULL) return LIST_EMPTY;
+    if(queue->head == NULL) return QUEUE_EMPTY;
 
     *data = queue->head->data;
     return SUCCESS;
@@ -28,7 +28,7 @@ void queue_display(Queue *queue){
     }
 
     if(queue->head == NULL){
-        printf("\tQUEUE {");
+        printf("\nQUEUE {");
         printf("\n\thead  : (nil)");
         printf("\n\ttail  : (nil)");
         printf("\n\tcount : %d", queue->count);
@@ -40,7 +40,7 @@ void queue_display(Queue *queue){
         return;
     }
 
-    printf("\tQUEUE {");
+    printf("\nQUEUE {");
     printf("\n\thead  : || %d | %p ||", queue->head->data, queue->head->next);
     printf("\n\ttail  : || %d | %p ||", queue->tail->data, queue->tail->next);
     printf("\n\tcount : %d", queue->count);

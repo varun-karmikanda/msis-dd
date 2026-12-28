@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #define EXIT_STATUS 0
+#define STRING_LENGTH 6
 
 typedef enum Type {
     INT,
@@ -11,12 +12,14 @@ typedef enum Type {
     STRING_CHAR,
 } Type;
 
-int a = 67;
-float b = 67.67f;
-char c = 'V';
-double d = 6767676767676767;
-char *e = "varun";
-char f[] = "varun";
+typedef struct {
+    int a;
+    float b;
+    char c;
+    double d;
+    const char *e;
+    char f[STRING_LENGTH];
+} Data;
 
 void print_value(void *ptr, Type type){
     printf("\nAddress: %p\n", ptr);
@@ -87,52 +90,61 @@ void increment(void *ptr, Type type){
     }
 }
 
-void test_print_value(){
+void test_print_value(Data *data){
 
-    print_value(&a, INT);
-    print_value(&b, FLOAT);
-    print_value(&c, CHAR);
-    print_value(&d, DOUBLE);
-    print_value(&e, STRING);
-    print_value(f, STRING_CHAR);
+    print_value(&data->a, INT);
+    print_value(&data->b, FLOAT);
+    print_value(&data->c, CHAR);
+    print_value(&data->d, DOUBLE);
+    print_value(&data->e, STRING);
+    print_value(data->f, STRING_CHAR);
 
-    print_value(&a, (Type)67);
-    print_value(&b, INT);   // undefined behaviour
+    print_value(&data->a, (Type)67);
+    print_value(&data->b, INT);   // undefined behaviour
 }
 
-void test_increment(){
+void test_increment(Data *data){
 
-    print_value(&a, INT);
-    increment(&a, INT);
-    print_value(&a, INT);
+    print_value(&data->a, INT);
+    increment(&data->a, INT);
+    print_value(&data->a, INT);
 
-    print_value(&b, FLOAT);
-    increment(&b, FLOAT);
-    print_value(&b, FLOAT);
+    print_value(&data->b, FLOAT);
+    increment(&data->b, FLOAT);
+    print_value(&data->b, FLOAT);
 
-    print_value(&c, CHAR);
-    increment(&c, CHAR);
-    print_value(&c, CHAR);
+    print_value(&data->c, CHAR);
+    increment(&data->c, CHAR);
+    print_value(&data->c, CHAR);
 
-    print_value(&d, DOUBLE);
-    increment(&d, DOUBLE);
-    print_value(&d, DOUBLE);
+    print_value(&data->d, DOUBLE);
+    increment(&data->d, DOUBLE);
+    print_value(&data->d, DOUBLE);
 
-    print_value(&e, STRING);
-    increment(&e, STRING);
-    print_value(&e, STRING);
+    print_value(&data->e, STRING);
+    increment(&data->e, STRING);
+    print_value(&data->e, STRING);
 
-    print_value(f, STRING_CHAR);
-    increment(f, STRING_CHAR);
-    print_value(f, STRING_CHAR);
+    print_value(data->f, STRING_CHAR);
+    increment(data->f, STRING_CHAR);
+    print_value(data->f, STRING_CHAR);
 }
 
-int main(){    
+int main(){
+    Data data = {
+        67,
+        67.67,
+        'V',
+        6767676767676767,
+        "varun",
+        "varun",
+    };
+
     printf("\n\n------- PRINT VALUES -------\n");
-    test_print_value();
+    test_print_value(&data);
 
     printf("\n\n------- INCREMENT -------\n");
-    test_increment();
+    test_increment(&data);
 
     return EXIT_STATUS;
 }

@@ -6,16 +6,12 @@
 #define EXIT_STATUS 0
 
 typedef int (*compare_fn)(const void *a, const void *b);
+typedef void (*print_element_fn)(const void *element);
 
-void generic_swap(int *a, int *b, size_t size){
-    void *temp = malloc(size);
-    if(temp == NULL) return;
-
+void generic_swap(void *a, void *b, void *temp, size_t size){
     memcpy(temp, a, size);
     memcpy(a, b, size);
     memcpy(b, temp, size);
-
-    free(temp);
 }
 
 void generic_bubble_sort(void *base, size_t n_elements, size_t size, compare_fn compare){
@@ -33,17 +29,22 @@ void generic_bubble_sort(void *base, size_t n_elements, size_t size, compare_fn 
             void *element_2 = arr + ((j + 1) * size);
 
             if(compare(element_1, element_2) > 0){
-                generic_swap(element_1, element_2, size);
+                generic_swap(element_1, element_2, temp, size);
                 swapped = 1;
             }
         }
         if(!swapped) return;
     }
+
+    free(temp);
 }
 
-void print_array(int *arr, int n){
-    for(int i = 0; i < n; i++){
-        printf("%d ", arr[i]);
+void generic_print(const void *base, size_t n_elements, size_t size, print_element_fn print_element){
+    const char *arr = base;
+
+    for(size_t i = 0; i < n_elements; i++){
+        print_element(arr + i * size);
+        printf("\t");
     }
     printf("\n");
 }
@@ -62,30 +63,35 @@ int compare_strings(const void *a, const void *b){
     return strcmp(arg_1, arg_2);
 }
 
+void print_int(const void *e){
+    printf("%d", *(const int*)e);
+}
+
+void print_string(const void *e){
+    printf("%s", *(char**)e);
+}
+
 int main(){
     int arr[] = { 7, 5, 1, 6, 4, 3 };
     //int arr[] = { 1, 2, 3, 4, 5, 6 };
     int n = 6;
 
-    print_array(arr, n);
+    generic_print(arr, n, sizeof(int), print_int);
 
     generic_bubble_sort(arr, n, sizeof(int), compare_ints);
 
-    print_array(arr, n);
+    generic_print(arr, n, sizeof(int), print_int);
+
+
 
     const char *words[] = {"delta", "alpha", "charlie", "bravo"};
     n = 4;
 
-    for(int i = 0; i < n; i++){
-        printf("%s\t", words[i]);
-    }
-    printf("\n");
+    generic_print(words, n, sizeof(char*), print_string);
 
     generic_bubble_sort(words, n, sizeof(char*), compare_strings);
 
-    for(int i = 0; i < n; i++){
-        printf("%s\t", words[i]);
-    }
-
+    generic_print(words, n, sizeof(char*), print_string);
+    
     return EXIT_STATUS;
 }
